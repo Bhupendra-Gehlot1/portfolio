@@ -8,13 +8,13 @@ import { Projects } from "./components/Projects";
 
 function App() {
   return (
-    <div className="min-h-screen bg-void text-ink">
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
       <main id="main">
         <Hero />
-        <Journey />
         <Experience />
         <Projects />
+        <Journey />
         <AboutContact />
       </main>
       <Footer />

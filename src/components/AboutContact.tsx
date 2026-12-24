@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { ABOUT_TEXT, CONTACT_PROMPT, LINKS } from "../data/portfolio";
 import {
-  IconArrowUpRight,
   IconCheck,
   IconCopy,
   IconGitHub,
@@ -102,15 +101,6 @@ export const AboutContact: React.FC = () => {
               >
                 <IconLinkedIn className="w-4 h-4" />
                 LinkedIn
-              </a>
-              <a
-                href={LINKS.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-              >
-                Resume
-                <IconArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>

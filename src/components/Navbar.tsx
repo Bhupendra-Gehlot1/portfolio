@@ -5,6 +5,32 @@ import { IconArrowUpRight, IconMenu, IconX } from "./Icons";
 export const Navbar: React.FC = () => {
   const [activeId, setActiveId] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    let rafId: number | null = null;
+    const updateScroll = () => {
+      rafId = null;
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / max)));
+    };
+    const onScroll = () => {
+      if (rafId === null) rafId = window.requestAnimationFrame(updateScroll);
+    };
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) =>
@@ -139,6 +165,12 @@ export const Navbar: React.FC = () => {
           </ul>
         </nav>
       )}
+      {/* Scroll progress hairline */}
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-cobalt origin-left will-change-transform"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
     </header>
   );
 };
