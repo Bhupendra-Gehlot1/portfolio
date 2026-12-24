@@ -24,7 +24,7 @@ export const Navbar: React.FC = () => {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -40,25 +40,25 @@ export const Navbar: React.FC = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-canvas/95 backdrop-blur-sm border-b border-border">
+    <header className="sticky top-0 z-50 bg-void border-b border-rule">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-volt focus:text-volt-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
       >
         Skip to content
       </a>
 
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="flex items-center gap-2.5 text-ink hover:text-accent transition-colors shrink-0"
+          className="flex items-center gap-2.5 text-ink hover:text-volt transition-colors shrink-0"
         >
           <img
             src="/logo.png"
             alt=""
-            className="h-7 w-7 rounded-sm object-contain"
+            className="h-7 w-7 object-contain object-right invert"
           />
-          <span className="font-display font-medium text-lg tracking-[-0.01em]">
+          <span className="font-mono text-sm font-medium tracking-tight">
             {HERO.shortName}
           </span>
         </a>
@@ -74,10 +74,10 @@ export const Navbar: React.FC = () => {
                 key={item.id}
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
+                className={`px-3 py-1.5 font-mono text-xs transition-colors border ${
                   isActive
-                    ? "text-accent bg-accent-tint font-medium"
-                    : "text-muted hover:text-ink"
+                    ? "text-volt border-volt/50 bg-surface-active"
+                    : "text-muted border-transparent hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -91,7 +91,7 @@ export const Navbar: React.FC = () => {
             href={LINKS.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 bg-ink text-canvas hover:bg-accent px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 bg-volt text-volt-ink hover:bg-volt-hover px-3.5 py-1.5 font-mono text-xs font-medium transition-colors"
           >
             Resume
             <IconArrowUpRight className="w-3.5 h-3.5" />
@@ -99,7 +99,7 @@ export const Navbar: React.FC = () => {
 
           <button
             type="button"
-            className="md:hidden p-2 -mr-2 text-ink hover:text-accent rounded-md transition-colors"
+            className="md:hidden p-2 -mr-2 text-ink hover:text-volt transition-colors"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
@@ -114,7 +114,7 @@ export const Navbar: React.FC = () => {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-border bg-canvas px-5 py-3"
+          className="md:hidden border-t border-rule bg-void px-5 py-3"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
@@ -125,10 +125,10 @@ export const Navbar: React.FC = () => {
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className={`block px-3 py-2 text-sm rounded-md transition-colors ${
+                    className={`block px-3 py-2 font-mono text-sm border transition-colors ${
                       isActive
-                        ? "text-accent bg-accent-tint font-medium"
-                        : "text-ink-secondary hover:bg-surface-subtle hover:text-ink"
+                        ? "text-volt border-volt/50 bg-surface-active"
+                        : "text-ink-secondary border-transparent hover:text-ink hover:border-rule"
                     }`}
                   >
                     {item.label}

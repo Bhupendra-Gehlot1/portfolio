@@ -215,3 +215,42 @@ export const IconX: React.FC<IconProps> = ({ className = "w-5 h-5" }) => (
     <path d="m6 6 12 12" />
   </svg>
 );
+
+export const IconPlay: React.FC<IconProps> = ({ className = "w-3.5 h-3.5" }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <polygon points="6 4 20 12 6 20 6 4" />
+  </svg>
+);
+
+export const IconPause: React.FC<IconProps> = ({ className = "w-3.5 h-3.5" }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <rect x="6" y="4" width="4" height="16" />
+    <rect x="14" y="4" width="4" height="16" />
+  </svg>
+);
+
+export const IconArrowDown: React.FC<IconProps> = ({ className = "w-4 h-4" }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.75}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 5v14" />
+    <path d="m19 12-7 7-7-7" />
+  </svg>
+);

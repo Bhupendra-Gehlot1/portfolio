@@ -9,96 +9,95 @@ import {
   type CaseStudy,
 } from "../data/portfolio";
 import { useInView } from "../hooks/useInView";
-import { FlowDiagram } from "./FlowDiagram";
+import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { IconArrowUpRight } from "./Icons";
 
-const CaseStudyCard: React.FC<{ study: CaseStudy }> = ({ study }) => {
+const CaseStudyBand: React.FC<{ study: CaseStudy }> = ({ study }) => {
   const { ref, isVisible } = useInView<HTMLElement>(0.08);
 
   return (
     <article
       ref={ref}
       data-visible={isVisible}
-      className="reveal bg-surface border border-border rounded-lg p-6 sm:p-8"
+      className="reveal py-12 sm:py-16 border-t border-rule"
     >
-      <header className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 pb-5 border-b border-border">
-        <div>
-          <h3 className="font-display text-2xl sm:text-[1.75rem] font-medium text-ink tracking-[-0.015em] leading-tight">
+      {/* Header row */}
+      <header className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
+        <div className="lg:col-span-5">
+          <h3 className="font-display text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.025em] leading-tight">
             {study.title}
           </h3>
-          <p className="mt-1 text-sm text-muted">{study.subtitle}</p>
+          <p className="mt-1.5 font-mono text-xs text-muted">
+            CRED · {study.subtitle}
+          </p>
         </div>
-        <span className="font-mono text-xs text-accent shrink-0">CRED</span>
+
+        <p className="lg:col-span-7 text-lg sm:text-xl text-ink leading-snug max-w-[58ch]">
+          {study.outcome}
+        </p>
       </header>
 
-      <p className="mt-5 text-lg sm:text-xl font-display text-ink leading-snug max-w-[60ch]">
-        {study.outcome}
-      </p>
-
-      {/* Metrics row */}
-      <dl className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 py-4 border-y border-border">
+      {/* Key metrics strip — volt reserved for the metric values */}
+      <dl className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-5 border-t border-rule pt-6">
         {study.metrics.map((metric) => (
           <div key={metric.label}>
             <dt className="font-mono text-[11px] uppercase tracking-wider text-muted">
               {metric.label}
             </dt>
-            <dd className="mt-1 text-base sm:text-lg font-semibold text-ink tabular-nums">
+            <dd className="mt-1.5 font-display text-2xl sm:text-[1.75rem] font-semibold text-volt tabular-nums leading-none">
               {metric.value}
             </dd>
           </div>
         ))}
       </dl>
 
-      {/* Problem / Ownership / How it works */}
-      <dl className="mt-6 space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6">
-          <dt className="font-mono text-xs uppercase tracking-wider text-muted sm:pt-0.5">
+      {/* Large interactive architecture diagram */}
+      <div className="mt-8">
+        <ArchitectureDiagram diagram={study.diagram} title={study.title} />
+      </div>
+
+      {/* Documented narrative facts */}
+      <dl className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-6">
+        <div>
+          <dt className="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
             Problem
           </dt>
-          <dd className="text-sm sm:text-[15px] text-ink-secondary leading-[1.65] max-w-[65ch]">
+          <dd className="text-sm sm:text-[15px] text-ink-secondary leading-[1.65]">
             {study.problem}
           </dd>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6">
-          <dt className="font-mono text-xs uppercase tracking-wider text-muted sm:pt-0.5">
+        <div>
+          <dt className="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
             Ownership
           </dt>
-          <dd className="text-sm sm:text-[15px] text-ink-secondary leading-[1.65] max-w-[65ch]">
+          <dd className="text-sm sm:text-[15px] text-ink-secondary leading-[1.65]">
             {study.ownership}
           </dd>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6">
-          <dt className="font-mono text-xs uppercase tracking-wider text-muted sm:pt-0.5">
+        <div>
+          <dt className="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
             How it works
           </dt>
-          <dd className="text-sm sm:text-[15px] text-ink-secondary leading-[1.65] max-w-[65ch]">
+          <dd className="text-sm sm:text-[15px] text-ink-secondary leading-[1.65]">
             {study.howItWorks}
           </dd>
         </div>
-
-        {study.covers && (
-          <div className="grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-1 sm:gap-6">
-            <dt className="font-mono text-xs uppercase tracking-wider text-muted sm:pt-0.5">
-              Covers
-            </dt>
-            <dd className="text-sm sm:text-[15px] text-ink-secondary leading-[1.65] max-w-[65ch]">
-              {study.covers}
-            </dd>
-          </div>
-        )}
       </dl>
 
-      <div className="mt-6">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
-          Flow
-        </p>
-        <FlowDiagram diagram={study.diagram} />
-      </div>
-
-      {study.note && (
-        <p className="mt-4 text-xs text-muted leading-relaxed">{study.note}</p>
+      {(study.covers || study.note) && (
+        <div className="mt-6 pt-5 border-t border-rule flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8 text-xs text-muted leading-relaxed">
+          {study.covers && (
+            <p>
+              <span className="font-mono uppercase tracking-wider mr-2">
+                Covers:
+              </span>
+              {study.covers}
+            </p>
+          )}
+          {study.note && <p className="sm:ml-auto sm:text-right">{study.note}</p>}
+        </div>
       )}
     </article>
   );
@@ -109,14 +108,14 @@ export const Experience: React.FC = () => {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="py-16 sm:py-24 border-b border-border"
+      className="py-16 sm:py-24 border-b border-rule"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10">
           <div>
             <h2
               id="experience-heading"
-              className="font-display text-3xl sm:text-4xl font-medium text-ink tracking-[-0.02em] leading-tight"
+              className="font-display text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.025em] leading-tight"
             >
               Work at CRED
             </h2>
@@ -130,34 +129,34 @@ export const Experience: React.FC = () => {
             href={LINKS.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 bg-surface text-ink border border-border-strong hover:border-ink px-4 py-2 rounded-md text-sm font-medium transition-colors shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 bg-void text-ink border border-rule-strong hover:border-volt px-4 py-2 font-mono text-xs font-medium transition-colors shrink-0 self-start sm:self-auto"
           >
             Full resume
-            <IconArrowUpRight className="w-4 h-4" />
+            <IconArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Main CRED case studies */}
-        <div className="space-y-8">
+        {/* Full-bleed hairline-separated case studies */}
+        <div>
           {CRED_CASE_STUDIES.map((study) => (
-            <CaseStudyCard key={study.id} study={study} />
+            <CaseStudyBand key={study.id} study={study} />
           ))}
         </div>
 
-        {/* Shorter CRED entries */}
-        <div className="mt-14 pt-10 border-t border-border">
-          <h3 className="font-display text-2xl font-medium text-ink tracking-[-0.015em] mb-6">
+        {/* More from CRED */}
+        <div className="pt-12 border-t border-rule">
+          <h3 className="font-display text-2xl font-medium text-ink tracking-[-0.015em] mb-8">
             More from CRED
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-8">
             {MORE_CRED_WORK.map((item) => (
-              <div key={item.title} className="border-t border-border-strong pt-4">
+              <div key={item.title} className="border-t border-rule-strong pt-4">
                 <h4 className="font-medium text-base text-ink">{item.title}</h4>
-                <p className="mt-2 text-sm text-ink-secondary leading-[1.6]">
+                <p className="mt-2 text-sm text-ink-secondary leading-[1.65]">
                   {item.description}
                 </p>
                 {"metrics" in item && item.metrics && (
-                  <p className="mt-3 font-mono text-xs text-accent tabular-nums">
+                  <p className="mt-3 font-mono text-xs text-volt tabular-nums">
                     {item.metrics}
                   </p>
                 )}
@@ -167,20 +166,20 @@ export const Experience: React.FC = () => {
         </div>
 
         {/* Earlier experience */}
-        <div className="mt-14 pt-10 border-t border-border">
-          <h3 className="font-display text-2xl font-medium text-ink tracking-[-0.015em] mb-6">
+        <div className="mt-14 pt-12 border-t border-rule">
+          <h3 className="font-display text-2xl font-medium text-ink tracking-[-0.015em] mb-8">
             Earlier experience
           </h3>
-          <div className="divide-y divide-border">
+          <div className="divide-y divide-rule">
             {EARLIER_EXPERIENCE.map((exp) => (
               <div
                 key={`${exp.company}-${exp.role}`}
-                className="py-5 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[12rem_1fr] gap-2 sm:gap-8"
+                className="py-6 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[14rem_1fr] gap-2 sm:gap-10"
               >
                 <div>
                   <p className="font-medium text-ink">{exp.company}</p>
                   <p className="text-sm text-muted">{exp.role}</p>
-                  <p className="mt-0.5 font-mono text-xs text-muted tabular-nums">
+                  <p className="mt-1 font-mono text-xs text-muted tabular-nums">
                     {exp.year}
                   </p>
                 </div>
@@ -192,16 +191,16 @@ export const Experience: React.FC = () => {
           </div>
         </div>
 
-        {/* Skills (plain grouped text, no bars) */}
-        <div className="mt-14 pt-10 border-t border-border">
-          <h3 className="font-display text-2xl font-medium text-ink tracking-[-0.015em] mb-6">
+        {/* Skills — plain grouped text, no bars */}
+        <div className="mt-14 pt-12 border-t border-rule">
+          <h3 className="font-display text-2xl font-medium text-ink tracking-[-0.015em] mb-8">
             Skills
           </h3>
-          <dl className="divide-y divide-border">
+          <dl className="divide-y divide-rule">
             {SKILL_GROUPS.map((row) => (
               <div
                 key={row.group}
-                className="py-3.5 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[12rem_1fr] gap-1 sm:gap-8"
+                className="py-3.5 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[14rem_1fr] gap-1 sm:gap-10"
               >
                 <dt className="font-mono text-xs uppercase tracking-wider text-muted sm:pt-0.5">
                   {row.group}
@@ -214,8 +213,8 @@ export const Experience: React.FC = () => {
           </dl>
         </div>
 
-        {/* Education */}
-        <div className="mt-14 pt-10 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        {/* Education & Resume CTA */}
+        <div className="mt-14 pt-12 border-t border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <h3 className="font-display text-2xl font-medium text-ink tracking-[-0.015em]">
               Education
@@ -232,7 +231,7 @@ export const Experience: React.FC = () => {
             href={LINKS.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 bg-ink text-canvas hover:bg-accent px-5 py-2.5 rounded-md text-sm font-medium transition-colors self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-1.5 bg-volt text-volt-ink hover:bg-volt-hover px-5 py-2.5 font-mono text-xs sm:text-sm font-medium transition-colors self-start sm:self-auto shrink-0"
           >
             Download resume
             <IconArrowUpRight className="w-4 h-4" />

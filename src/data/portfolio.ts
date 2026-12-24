@@ -12,7 +12,7 @@ export const LINKS = {
 
 export const NAV_ITEMS = [
   { id: "journey", label: "Journey", href: "#journey" },
-  { id: "experience", label: "Experience", href: "#experience" },
+  { id: "experience", label: "Systems", href: "#experience" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "about", label: "About", href: "#about" },
   { id: "contact", label: "Contact", href: "#contact" },
@@ -25,11 +25,11 @@ export const HERO = {
   summary:
     "I build lending products, integrations and internal platforms at CRED, mostly in TypeScript and Node.js. 2 years of experience.",
   location: "Bengaluru · Open to relocation and remote",
-  snapshot: [
-    { label: "Current", value: "Software Engineer at CRED" },
-    { label: "Focus", value: "Lending products, integrations, internal platforms" },
-    { label: "Core stack", value: "TypeScript, Node.js, PostgreSQL, DynamoDB, gRPC" },
-    { label: "Education", value: "NIT Raipur · Chemical Engineering (2021–2025)" },
+  flowCaption: "Illustration · representative request flow",
+  flowNodes: [
+    { id: "client", label: "client", meta: "renderer" },
+    { id: "bff", label: "BFF", meta: "config + orchestration" },
+    { id: "services", label: "services", meta: "gRPC · lender APIs" },
   ],
 } as const;
 
@@ -38,11 +38,13 @@ export interface JourneyItem {
   title: string;
   subtitle: string;
   description: string;
+  ref: string;
 }
 
 export const JOURNEY: JourneyItem[] = [
   {
     year: "2021",
+    ref: "nit-raipur",
     title: "the beginning",
     subtitle: "NIT Raipur",
     description:
@@ -50,6 +52,7 @@ export const JOURNEY: JourneyItem[] = [
   },
   {
     year: "2024",
+    ref: "homelane",
     title: "first real product",
     subtitle: "HomeLane intern",
     description:
@@ -57,6 +60,7 @@ export const JOURNEY: JourneyItem[] = [
   },
   {
     year: "2024",
+    ref: "freo",
     title: "thinking bigger",
     subtitle: "Freo intern",
     description:
@@ -64,6 +68,7 @@ export const JOURNEY: JourneyItem[] = [
   },
   {
     year: "2024",
+    ref: "cred-intern",
     title: "entering the big leagues",
     subtitle: "CRED intern",
     description:
@@ -71,6 +76,7 @@ export const JOURNEY: JourneyItem[] = [
   },
   {
     year: "2025",
+    ref: "graduation",
     title: "chapter complete",
     subtitle: "Graduation",
     description:
@@ -78,6 +84,7 @@ export const JOURNEY: JourneyItem[] = [
   },
   {
     year: "2025",
+    ref: "cred-swe",
     title: "owning systems",
     subtitle: "Software Engineer at CRED",
     description:
@@ -85,6 +92,7 @@ export const JOURNEY: JourneyItem[] = [
   },
   {
     year: "2026",
+    ref: "next",
     title: "what's next?",
     subtitle: "building bigger things",
     description:
@@ -92,9 +100,16 @@ export const JOURNEY: JourneyItem[] = [
   },
 ];
 
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+  detail: string;
+  source: string;
+}
+
 export interface FlowDiagramData {
   ariaLabel: string;
-  nodes: string[];
+  nodes: ArchitectureNode[];
   connector: "arrow" | "bidirectional";
 }
 
@@ -125,24 +140,54 @@ export const CRED_CASE_STUDIES: CaseStudy[] = [
     howItWorks:
       "A configuration-driven gRPC-to-REST BFF. Screen IDs and proto details expose a new service. Backend-driven templates in DynamoDB let layout and copy change without a frontend redeploy.",
     metrics: [
+      { label: "Exposure time", value: "5–10 min" },
       { label: "Lending products", value: "1 → 7" },
       { label: "Downstream services", value: "~4" },
       { label: "APIs", value: "54+" },
-      { label: "Across", value: "CRED, Newtap, VaTech" },
     ],
     covers: "Servicing, repayments, cancellations, foreclosures, liquidations.",
-    note: "5–10 minutes covers exposing a service, not testing and production rollout.",
+    note: "5–10 minutes covers exposing a service, not testing and production rollout. Across CRED, Newtap and VaTech.",
     diagram: {
       ariaLabel:
         "Bankstack flow: Screen to BFF (reads config and template) to gRPC services to REST response to renderer",
-      nodes: [
-        "Screen",
-        "BFF (reads config and template)",
-        "gRPC services",
-        "REST response",
-        "Renderer",
-      ],
       connector: "arrow",
+      nodes: [
+        {
+          id: "screen",
+          label: "Screen",
+          detail:
+            "Identified by screen IDs instead of hardcoded per-service screens. Covers servicing, repayments, cancellations, foreclosures and liquidations.",
+          source: "Bankstack · configuration input",
+        },
+        {
+          id: "bff",
+          label: "BFF (reads config and template)",
+          detail:
+            "Configuration-driven gRPC-to-REST BFF. Reads screen IDs, proto details and backend-driven templates stored in DynamoDB so layout and copy change without a frontend redeploy.",
+          source: "Bankstack · sole-engineered platform",
+        },
+        {
+          id: "grpc",
+          label: "gRPC services",
+          detail:
+            "About 4 downstream services and 54+ APIs across 7 lending products (CRED, Newtap and VaTech). Exposing a new downstream service takes 5–10 minutes instead of 4–5 days.",
+          source: "Bankstack · downstream layer",
+        },
+        {
+          id: "rest",
+          label: "REST response",
+          detail:
+            "The BFF translates gRPC service calls into REST responses shaped by the configured template.",
+          source: "Bankstack · response translation",
+        },
+        {
+          id: "renderer",
+          label: "Renderer",
+          detail:
+            "Renders backend-driven templates from DynamoDB, allowing layout and copy updates without redeploying the frontend.",
+          source: "Bankstack · UI layer",
+        },
+      ],
     },
   },
   {
@@ -158,15 +203,37 @@ export const CRED_CASE_STUDIES: CaseStudy[] = [
       "Middleware orchestrates lender APIs and decides the next step through next_route, submit and poll. Also JWT authentication, feature flags and a reusable web SDK.",
     metrics: [
       { label: "Applications", value: "732K" },
-      { label: "Cumulative disbursals", value: "~₹79Cr" },
-      { label: "Recent run rate", value: "~₹1Cr/day" },
+      { label: "Disbursals", value: "~₹79Cr" },
+      { label: "Run rate", value: "~₹1Cr/day" },
       { label: "Lending partners", value: "4" },
     ],
     diagram: {
       ariaLabel:
         "Cash by CRED flow: Next.js renderer connected bidirectionally to Express orchestrator connected bidirectionally to lender APIs",
-      nodes: ["Next.js renderer", "Express orchestrator", "Lender APIs"],
       connector: "bidirectional",
+      nodes: [
+        {
+          id: "nextjs",
+          label: "Next.js renderer",
+          detail:
+            "Client only renders screens returned by the backend, keeping lender-specific logic out of the client. Supported by a reusable web SDK.",
+          source: "Cash by CRED · client",
+        },
+        {
+          id: "express",
+          label: "Express orchestrator",
+          detail:
+            "Owned across the Next.js client and Express middleware from before launch. Decides the next step through next_route, submit and poll, alongside JWT authentication and feature flags.",
+          source: "Cash by CRED · middleware",
+        },
+        {
+          id: "lenders",
+          label: "Lender APIs",
+          detail:
+            "Four lending partners orchestrated behind the Express middleware. Outcomes: 732K applications, about ₹79Cr cumulative disbursals, recent run rate about ₹1Cr/day.",
+          source: "Cash by CRED · partner integrations",
+        },
+      ],
     },
   },
   {
@@ -180,19 +247,45 @@ export const CRED_CASE_STUDIES: CaseStudy[] = [
     howItWorks:
       "Generates an email template with an LLM, validates the design with rules, supports human review and retry, and sends through the campaign pipeline.",
     metrics: [
+      { label: "Creation time", value: "30 min" },
       { label: "Campaigns", value: "80+" },
       { label: "Templates", value: "140+" },
+      { label: "Previous baseline", value: "4–5 days" },
     ],
     diagram: {
       ariaLabel:
         "Mello flow: Generate template (LLM) to validate design (rules) to review or retry to send",
-      nodes: [
-        "Generate template (LLM)",
-        "Validate design (rules)",
-        "Review / retry",
-        "Send",
-      ],
       connector: "arrow",
+      nodes: [
+        {
+          id: "generate",
+          label: "Generate template (LLM)",
+          detail:
+            "LLM-assisted template generation so product and marketing teams can start standard campaigns themselves instead of waiting 4–5 days.",
+          source: "Mello · generation step",
+        },
+        {
+          id: "validate",
+          label: "Validate design (rules)",
+          detail:
+            "Rule-based design validation checks generated email templates before they move forward.",
+          source: "Mello · validation step",
+        },
+        {
+          id: "review",
+          label: "Review / retry",
+          detail:
+            "Owned review and retry flows in the UI so teams can inspect and regenerate templates before sending.",
+          source: "Mello · human-in-the-loop step",
+        },
+        {
+          id: "send",
+          label: "Send",
+          detail:
+            "Also worked on PostgreSQL and the send pipeline. Shipped across 80+ campaigns and 140+ templates.",
+          source: "Mello · delivery pipeline",
+        },
+      ],
     },
   },
 ];
@@ -301,17 +394,70 @@ export const PROJECTS: ProjectItem[] = [
     diagram: {
       ariaLabel:
         "Looma publishing flow: Decap save to content branch/PR to GitHub Actions validation to backend merge to workflow callback to cache invalidation to publication confirmed",
-      nodes: [
-        "Decap save",
-        "Content branch / PR",
-        "GitHub Actions validation",
-        "Backend merge",
-        "Workflow callback",
-        "Cache invalidation",
-        "Publication confirmed",
-      ],
       connector: "arrow",
+      nodes: [
+        {
+          id: "decap-save",
+          label: "Decap save",
+          detail:
+            "Edits are submitted through a custom Decap proxy supporting guest and signed-in access in isolated content spaces.",
+          source: "Looma · step 1 of 7",
+        },
+        {
+          id: "branch-pr",
+          label: "Content branch / PR",
+          detail:
+            "Each save becomes a content branch and pull request using GitHub App auth.",
+          source: "Looma · step 2 of 7",
+        },
+        {
+          id: "ci-validate",
+          label: "GitHub Actions validation",
+          detail: "Pull requests run through GitHub Actions validation checks.",
+          source: "Looma · step 3 of 7",
+        },
+        {
+          id: "backend-merge",
+          label: "Backend merge",
+          detail:
+            "Once CI passes, the Node.js/Express backend merges the pull request.",
+          source: "Looma · step 4 of 7",
+        },
+        {
+          id: "callback",
+          label: "Workflow callback",
+          detail:
+            "A workflow callback notifies the backend after the merge workflow runs.",
+          source: "Looma · step 5 of 7",
+        },
+        {
+          id: "cache-invalidate",
+          label: "Cache invalidation",
+          detail:
+            "Cache is invalidated so published content reflects the merged changes.",
+          source: "Looma · step 6 of 7",
+        },
+        {
+          id: "confirmed",
+          label: "Publication confirmed",
+          detail:
+            "Publication is confirmed after validation, merge, callback and cache invalidation complete.",
+          source: "Looma · step 7 of 7",
+        },
+      ],
     },
+    links: [
+      { label: "Live", href: "https://looma-cms.netlify.app/" },
+      { label: "Frontend", href: "https://github.com/Bhupendra-Gehlot1/looma" },
+      {
+        label: "Backend",
+        href: "https://github.com/Bhupendra-Gehlot1/looma-service",
+      },
+      {
+        label: "Templates",
+        href: "https://github.com/Bhupendra-Gehlot1/looma-templates",
+      },
+    ],
   },
   {
     id: "borrowly",
@@ -323,6 +469,9 @@ export const PROJECTS: ProjectItem[] = [
     details:
       "BullMQ workers for credit decisions, authenticated and idempotent webhooks, transactional offer acceptance, idempotent simulated payments.",
     stack: "React, TypeScript, Express, PostgreSQL, Prisma, Redis, BullMQ",
+    links: [
+      { label: "Code", href: "https://github.com/Bhupendra-Gehlot1/borrowly" },
+    ],
   },
   {
     id: "context",
@@ -334,6 +483,10 @@ export const PROJECTS: ProjectItem[] = [
     details:
       'Messaging and history, presence, typing indicators with expiry, and "Catch Me Up", which uses local heuristics (no LLM) to surface topics, active people and unanswered questions.',
     stack: "React 19, TypeScript, Vite, Tailwind, Supabase Realtime",
+    links: [
+      { label: "Live", href: "https://get-context.netlify.app/" },
+      { label: "Code", href: "https://github.com/Bhupendra-Gehlot1/context" },
+    ],
   },
 ];
 

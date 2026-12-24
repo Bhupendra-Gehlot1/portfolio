@@ -10,10 +10,10 @@ import {
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-border py-10">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <p className="text-sm text-muted">
-          {HERO.name} · <span className="font-mono text-xs">Bengaluru</span>
+    <footer className="border-t border-rule py-10">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <p className="font-mono text-xs text-muted">
+          {HERO.name} · Bengaluru
         </p>
 
         <nav aria-label="Social and direct contact links">
@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
                 href={LINKS.emailHref}
                 aria-label="Email"
                 title={LINKS.email}
-                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 text-sm"
+                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 font-mono text-xs"
               >
                 <IconMail className="w-4 h-4" />
                 <span className="sr-only sm:not-sr-only">Email</span>
@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 title="GitHub"
-                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 text-sm"
+                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 font-mono text-xs"
               >
                 <IconGitHub className="w-4 h-4" />
                 <span className="sr-only sm:not-sr-only">GitHub</span>
@@ -49,7 +49,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn"
-                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 text-sm"
+                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 font-mono text-xs"
               >
                 <IconLinkedIn className="w-4 h-4" />
                 <span className="sr-only sm:not-sr-only">LinkedIn</span>
@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 aria-label="Instagram"
                 title="Instagram"
-                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 text-sm"
+                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 font-mono text-xs"
               >
                 <IconInstagram className="w-4 h-4" />
                 <span className="sr-only sm:not-sr-only">Instagram</span>
@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
                 href={LINKS.phoneHref}
                 aria-label={`Phone: ${LINKS.phone}`}
                 title={`Phone: ${LINKS.phone}`}
-                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 text-sm"
+                className="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 font-mono text-xs tabular-nums"
               >
                 <IconPhone className="w-4 h-4" />
                 <span className="sr-only sm:not-sr-only">{LINKS.phone}</span>
