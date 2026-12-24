@@ -1,0 +1,144 @@
+import React, { useEffect, useState } from "react";
+import { HERO, LINKS, NAV_ITEMS } from "../data/portfolio";
+import { IconArrowUpRight, IconMenu, IconX } from "./Icons";
+
+export const Navbar: React.FC = () => {
+  const [activeId, setActiveId] = useState<string>("");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((item) =>
+      document.getElementById(item.id)
+    ).filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-50 bg-canvas/95 backdrop-blur-sm border-b border-border">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium"
+      >
+        Skip to content
+      </a>
+
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <a
+          href="#top"
+          className="flex items-center gap-2.5 text-ink hover:text-accent transition-colors shrink-0"
+        >
+          <img
+            src="/logo.png"
+            alt=""
+            className="h-7 w-7 rounded-sm object-contain"
+          />
+          <span className="font-display font-medium text-lg tracking-[-0.01em]">
+            {HERO.shortName}
+          </span>
+        </a>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-1"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
+                  isActive
+                    ? "text-accent bg-accent-tint font-medium"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={LINKS.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 bg-ink text-canvas hover:bg-accent px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors"
+          >
+            Resume
+            <IconArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+
+          <button
+            type="button"
+            className="md:hidden p-2 -mr-2 text-ink hover:text-accent rounded-md transition-colors"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <IconX /> : <IconMenu />}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-border bg-canvas px-5 py-3"
+        >
+          <ul className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? "location" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block px-3 py-2 text-sm rounded-md transition-colors ${
+                      isActive
+                        ? "text-accent bg-accent-tint font-medium"
+                        : "text-ink-secondary hover:bg-surface-subtle hover:text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+};
