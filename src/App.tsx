@@ -12,9 +12,9 @@ function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Journey />
         <Experience />
         <Projects />
-        <Journey />
         <AboutContact />
       </main>
       <Footer />

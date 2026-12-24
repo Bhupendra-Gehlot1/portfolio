@@ -33,28 +33,23 @@ export const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) =>
-      document.getElementById(item.id)
-    ).filter((el): el is HTMLElement => el !== null);
-
-    if (sections.length === 0 || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = "";
+      for (const { id } of NAV_ITEMS) {
+        const el = document.getElementById(id);
+        if (el && (atEnd || el.getBoundingClientRect().top <= line)) current = id;
+      }
+      setActiveId(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   useEffect(() => {
@@ -100,11 +95,10 @@ export const Navbar: React.FC = () => {
                 key={item.id}
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`px-3 py-1.5 font-mono text-xs transition-colors border ${
-                  isActive
-                    ? "text-volt border-volt/50 bg-surface-active"
-                    : "text-muted border-transparent hover:text-ink"
-                }`}
+                className={`px-3 py-1.5 font-mono text-xs transition-colors border ${isActive
+                  ? "text-volt border-volt/50 bg-surface-active"
+                  : "text-muted border-transparent hover:text-ink"
+                  }`}
               >
                 {item.label}
               </a>
@@ -151,11 +145,10 @@ export const Navbar: React.FC = () => {
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className={`block px-3 py-2 font-mono text-sm border transition-colors ${
-                      isActive
-                        ? "text-volt border-volt/50 bg-surface-active"
-                        : "text-ink-secondary border-transparent hover:text-ink hover:border-rule"
-                    }`}
+                    className={`block px-3 py-2 font-mono text-sm border transition-colors ${isActive
+                      ? "text-volt border-volt/50 bg-surface-active"
+                      : "text-ink-secondary border-transparent hover:text-ink hover:border-rule"
+                      }`}
                   >
                     {item.label}
                   </a>
@@ -168,7 +161,7 @@ export const Navbar: React.FC = () => {
       {/* Scroll progress hairline */}
       <div
         aria-hidden="true"
-        className="h-[2px] w-full bg-cobalt origin-left will-change-transform"
+        className="h-[2px] w-full bg-volt origin-left will-change-transform"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
     </header>

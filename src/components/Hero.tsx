@@ -1,6 +1,6 @@
 import React from "react";
 import { HERO, LINKS } from "../data/portfolio";
-import { HeroStack3D } from "./HeroStack3D";
+import { HeroStack } from "./HeroStack";
 import {
   IconArrowRight,
   IconGitHub,
@@ -41,7 +41,7 @@ export const Hero: React.FC = () => {
               {HERO.name}
             </h1>
 
-            <p className="mt-3 font-display text-xl sm:text-2xl font-medium text-cobalt tracking-[-0.02em] leading-snug">
+            <p className="mt-3 font-display text-xl sm:text-2xl font-medium text-volt tracking-[-0.02em] leading-snug">
               {HERO.role}
             </p>
 
@@ -52,7 +52,7 @@ export const Hero: React.FC = () => {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 bg-cobalt text-white hover:bg-cobalt-hover px-5 py-2.5 rounded-full text-sm font-medium depth-card-active transition-all"
+                className="inline-flex items-center gap-2 bg-volt text-volt-ink hover:bg-volt-hover px-5 py-2.5 rounded-full text-sm font-medium depth-card-active transition-all"
               >
                 View work
                 <IconArrowRight className="w-4 h-4" />
@@ -99,7 +99,7 @@ export const Hero: React.FC = () => {
 
           {/* Interactive 3D isometric system stack */}
           <div className="lg:col-span-5">
-            <HeroStack3D />
+            <HeroStack />
           </div>
         </div>
 

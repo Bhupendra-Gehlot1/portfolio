@@ -119,7 +119,7 @@ export const Experience: React.FC = () => {
                   {item.description}
                 </p>
                 {"metrics" in item && item.metrics && (
-                  <p className="mt-2 font-mono text-xs text-cobalt tabular-nums">
+                  <p className="mt-2 font-mono text-xs text-volt tabular-nums">
                     {item.metrics}
                   </p>
                 )}

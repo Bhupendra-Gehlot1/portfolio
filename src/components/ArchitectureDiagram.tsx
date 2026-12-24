@@ -32,11 +32,10 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedIndex(idx)}
-                className={`flex-1 text-left px-3.5 py-3 rounded-lg border cursor-pointer ${
-                  isSelected
-                    ? "bg-cobalt text-white border-cobalt depth-card-active"
-                    : "bg-surface text-ink border-rule hover:border-rule-strong depth-card"
-                }`}
+                className={`flex-1 text-left px-3.5 py-3 rounded-lg border cursor-pointer ${isSelected
+                  ? "bg-volt text-volt-ink border-volt depth-card-active"
+                  : "bg-surface text-ink border-rule hover:border-rule-strong depth-card"
+                  }`}
               >
                 <span className="block font-mono text-[11.5px] font-medium leading-snug">
                   {node.label}

@@ -39,7 +39,7 @@ export const AnimatedPipeline: React.FC<AnimatedPipelineProps> = ({
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
             aria-label={isPlaying ? "Pause pipeline animation" : "Play pipeline animation"}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary hover:text-cobalt px-2.5 py-1 rounded-md bg-surface border border-rule hover:border-cobalt-border transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary hover:text-volt px-2.5 py-1 rounded-md bg-surface border border-rule hover:border-rule-strong transition-colors"
           >
             {isPlaying ? (
               <>
@@ -73,13 +73,12 @@ export const AnimatedPipeline: React.FC<AnimatedPipelineProps> = ({
                   setActiveIndex(idx);
                   setIsPlaying(false);
                 }}
-                className={`text-left px-2.5 py-2.5 rounded-lg border cursor-pointer ${
-                  isCurrent
-                    ? "bg-cobalt text-white border-cobalt depth-card-active"
-                    : isPast
-                    ? "bg-cobalt-tint text-cobalt border-cobalt-border depth-card"
+                className={`text-left px-2.5 py-2.5 rounded-lg border cursor-pointer ${isCurrent
+                  ? "bg-volt text-volt-ink border-volt depth-card-active"
+                  : isPast
+                    ? "bg-surface-active text-volt border-rule-strong depth-card"
                     : "bg-surface text-ink-secondary border-rule hover:border-rule-strong depth-card"
-                }`}
+                  }`}
               >
                 <span className="block font-mono text-[11px] font-medium leading-snug">
                   {node.label}
