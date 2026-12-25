@@ -15,7 +15,6 @@ export const NAV_ITEMS = [
   { id: "work", label: "Systems", href: "#work" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "about", label: "About", href: "#about" },
-  { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
 
 export const HERO = {

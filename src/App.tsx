@@ -5,6 +5,7 @@ import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { Journey } from "./components/Journey";
 import { Navbar } from "./components/Navbar";
+import { Skills } from "./components/Skills";
 import { Projects } from "./components/Projects";
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
         <Journey />
         <Experience />
         <Projects />
+        <Skills />
         <AboutContact />
       </main>
       <Footer />
