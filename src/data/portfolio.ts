@@ -12,7 +12,7 @@ export const LINKS = {
 
 export const NAV_ITEMS = [
   { id: "journey", label: "Journey", href: "#journey" },
-  { id: "experience", label: "Systems", href: "#experience" },
+  { id: "work", label: "Systems", href: "#work" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "about", label: "About", href: "#about" },
   { id: "contact", label: "Contact", href: "#contact" },
@@ -48,7 +48,7 @@ export const JOURNEY: JourneyItem[] = [
     title: "the beginning",
     subtitle: "NIT Raipur",
     description:
-      "Curiosity turned into obsession. Surrounded by ambitious peers, I found problem-solving and the hunger to build things that matter.",
+      "College is where I got hooked on problem-solving. The people around me were ambitious, and I wanted to build things that mattered.",
   },
   {
     year: "2024",
@@ -56,7 +56,7 @@ export const JOURNEY: JourneyItem[] = [
     title: "first real product",
     subtitle: "HomeLane intern",
     description:
-      "My first taste of production engineering—shipping mobile features and learning what it means to write code real users rely on.",
+      "My first taste of production engineering. I shipped mobile features and learned what it means to write code real users rely on.",
   },
   {
     year: "2024",
@@ -64,7 +64,7 @@ export const JOURNEY: JourneyItem[] = [
     title: "thinking bigger",
     subtitle: "Freo intern",
     description:
-      "Engineering stopped being just coding. I learned systems thinking, product ownership, and how small technical calls move the business.",
+      "I started thinking about whole systems and product ownership, and saw how small technical calls affect the business.",
   },
   {
     year: "2024",
@@ -88,7 +88,7 @@ export const JOURNEY: JourneyItem[] = [
     title: "owning systems",
     subtitle: "Software Engineer at CRED",
     description:
-      "Owning products end-to-end across frontend, backend, and architecture—shipping platforms and systems used at scale.",
+      "I own products end to end, across frontend, backend and architecture, and ship platforms that are used at scale.",
   },
   {
     year: "2026",
@@ -96,7 +96,7 @@ export const JOURNEY: JourneyItem[] = [
     title: "what's next?",
     subtitle: "building bigger things",
     description:
-      "Fintech, AI products, B2B SaaS, and developer tools. Bigger problems, stronger ownership—same mission to build things that matter.",
+      "Fintech, AI products, B2B SaaS and developer tools. I want bigger problems and more ownership.",
   },
 ];
 
@@ -291,6 +291,11 @@ export const CRED_CASE_STUDIES: CaseStudy[] = [
 ];
 
 export const MORE_CRED_WORK = [
+  {
+    title: "Flights",
+    description:
+      "Built backend tooling for support-raised refunds and fixed multi-traveller refund calculations. Built server-side domestic round-trip pricing, and added a kill switch, segment gating and booking ownership checks to the free-cancellation add-on.",
+  },
   {
     title: "Gold loan fallback",
     description:

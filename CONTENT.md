@@ -52,6 +52,7 @@ How it works: Generate template (LLM) → validate design (rules) → review / r
 Metrics: 80+ campaigns · 140+ templates
 TODO: What did the LLM get wrong that made you add the rules?
 More from CRED (short entries)
+Flights: Built backend tooling for support-raised refunds and fixed multi-traveller refund calculations. Built server-side domestic round-trip pricing, and added a kill switch, segment gating and booking ownership checks to the free-cancellation add-on.
 Gold loan fallback: A webview journey for users ineligible for unsecured lending, with one-tap lead generation and lender-led visit scheduling. Product outcomes: 354K pitched, 182K visits scheduled, 4,200 loans, ₹3.45Cr.
 Account Aggregator: Owned the Finvu web flow that refreshes financial data and recalculates limits, with no backend contract changes. About 60K users have gone through it.
 MCP skills: Built individual skills for Flights, Hotels and CS360, plus a central index skill, on the existing AI tooling.
